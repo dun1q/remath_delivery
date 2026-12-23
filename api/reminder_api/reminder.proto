@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package reminder.v1;
+
+option go_package = "remath/internal/pb/reminder_api;reminder_api";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service ReminderService {
+  rpc CreateReminder(CreateReminderRequest) returns (Reminder) {
+    option (google.api.http) = {
+      post: "/reminders"
+      body: "*"
+    };
+  }
+
+  rpc CancelReminder(CancelReminderRequest) returns (Reminder) {
+    option (google.api.http) = {
+      delete: "/reminders/{id}"
+    };
+  }
+
+  rpc UpdateSettings(UpdateSettingsRequest) returns (NotificationSettings) {
+    option (google.api.http) = {
+      put: "/users/{id}/settings"
+      body: "*"
+    };
+  }
+
+  rpc CheckDispatch(CheckDispatchRequest) returns (CheckDispatchResponse);
+}
+
+message CreateReminderRequest {
+  int64 student_id = 1;
+  string email = 2;
+  google.protobuf.Timestamp due_at = 3;
+}
+
+message CancelReminderRequest {
+  int64 id = 1;
+}
+
+message UpdateSettingsRequest {
+  int64 id = 1;
+  optional bool enabled = 2;
+}
+
+message NotificationSettings {
+  int64 student_id = 1;
+  bool enabled = 2;
+}
+
+message Reminder {
+  int64 id = 1;
+  int64 student_id = 2;
+  string email = 3;
+  google.protobuf.Timestamp due_at = 4;
+  string status = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message CheckDispatchRequest {
+  int64 reminder_id = 1;
+}
+
+message CheckDispatchResponse {
+  bool allowed = 1;
+  string email = 2;
+  string reason = 3;
+}

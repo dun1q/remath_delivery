@@ -1,0 +1,16 @@
+reminder:
+  http_addr: ":8081"
+  grpc_addr: ":9090"
+  database_url: postgres://reminder_user:reminder_pass@localhost:15432/reminder_db?sslmode=disable
+  redis_addr: localhost:6379
+  kafka_addr: 127.0.0.1:19092
+  kafka_topic: reminder.dispatch_requested
+
+delivery:
+  http_addr: ":8082"
+  grpc_addr: ":9091"
+  reminder_grpc_addr: "127.0.0.1:9090"
+  database_url: postgres://delivery_user:delivery_pass@localhost:15432/delivery_db?sslmode=disable
+  kafka_addr: 127.0.0.1:19092
+  kafka_topic: reminder.dispatch_requested
+  smtp_addr: "127.0.0.1:1025"

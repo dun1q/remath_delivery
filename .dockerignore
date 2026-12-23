@@ -1,0 +1,10 @@
+.git
+.idea
+.vscode
+.tools
+.gocache
+*.exe
+*.log
+.env
+config.yaml
+README.md

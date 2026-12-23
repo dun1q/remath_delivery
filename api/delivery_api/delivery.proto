@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package delivery.v1;
+
+option go_package = "remath/internal/pb/delivery_api;delivery_api";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service DeliveryService {
+  rpc GetDelivery(GetDeliveryRequest) returns (Delivery) {
+    option (google.api.http) = {
+      get: "/reminders/{id}/delivery"
+    };
+  }
+}
+
+message GetDeliveryRequest {
+  int64 id = 1;
+}
+
+message Delivery {
+  int64 reminder_id = 1;
+  string status = 2;
+  string reason = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
